@@ -12,36 +12,36 @@ const timeTaken = ref(0);
 const encodedTitle = ref('');
 let walineInstance = null;
 
-onMounted(()=>{
-  encodedTitle.value = computed(()=>vpData.frontmatter.value.title.replaceAll(' ', '-').toLowerCase());
+onMounted(() => {
+  encodedTitle.value = computed(() => vpData.frontmatter.value.title.replaceAll(' ', '-').toLowerCase());
 
-  nextTick(()=>{
+  nextTick(() => {
     initWaline();
   });
 });
 
-watch(route, ()=>{
+watch(route, () => {
   resetStatistics();
 
-  nextTick(()=>{
+  nextTick(() => {
     initWaline();
   });
 })
 
-watch(vpData.isDark, (val)=>{
-  if(walineInstance){
+watch(vpData.isDark, (val) => {
+  if (walineInstance) {
     walineInstance.update({
       dark: val
     });
   }
 });
 
-async function initWaline(){
+async function initWaline() {
   const walineElem = document.querySelector('#waline')
-  if(walineElem){
-      walineInstance = init({
+  if (walineElem) {
+    walineInstance = init({
       el: '#waline',
-      serverURL: 'https://waline.tkzt.cn',
+      serverURL: 'https://waline.taokang.xyz',
       dark: vpData.isDark.value,
       locale: {
         placeholder: (await (await fetch('https://v1.jinrishici.com/rensheng.txt')).text()),
@@ -62,24 +62,24 @@ async function initWaline(){
  */
 function calcTimeTaken() {
   const main = document.querySelector('main > .vp-doc');
-  if(main){
+  if (main) {
     const pictures = main.querySelectorAll('img').length;
-    timeTaken.value = Math.ceil(main.innerText.length / 275 + (pictures>9?((12+4)/2*9 + (pictures-9)*3):(pictures>0?((12 + 12-pictures+1) / 2 * pictures):0)) / 60);
+    timeTaken.value = Math.ceil(main.innerText.length / 275 + (pictures > 9 ? ((12 + 4) / 2 * 9 + (pictures - 9) * 3) : (pictures > 0 ? ((12 + 12 - pictures + 1) / 2 * pictures) : 0)) / 60);
   }
 }
 
 function resetStatistics() {
-  if(walineInstance){
+  if (walineInstance) {
     walineInstance.destroy();
   }
 
   const pageviewCountElem = document.querySelector('.waline-pageview-count');
-  if(pageviewCountElem) {
+  if (pageviewCountElem) {
     pageviewCountElem.innerHTML = '-';
   }
 
   const commentCountCountElem = document.querySelector('.waline-comment-count');
-  if(commentCountCountElem) {
+  if (commentCountCountElem) {
     commentCountCountElem.innerHTML = '-';
   }
 
@@ -93,25 +93,27 @@ function resetStatistics() {
       <div class="vp-doc">
         <h1 :id="encodedTitle.value" tabindex="-1">
           {{ vpData.frontmatter.value.title }}
-          <a class="header-anchor" :href="'#'+encodedTitle.value" aria-hidden="true">#</a>
+          <a class="header-anchor" :href="'#' + encodedTitle.value" aria-hidden="true">#</a>
         </h1>
         <div class="info">
           <span>
-            <client-only><font-awesome-icon icon="fas fa-clock"/></client-only>
-            <span class="info-text" key="date">{{ vpData.frontmatter.value.date?new Date(vpData.frontmatter.value.date).toLocaleDateString('sv'):'A long time ago' }}</span>
+            <client-only><font-awesome-icon icon="fas fa-clock" /></client-only>
+            <span class="info-text" key="date">{{ vpData.frontmatter.value.date ? new
+              Date(vpData.frontmatter.value.date).toLocaleDateString('sv') :'A long time ago'
+              }}</span>
           </span>
           <span>
-            <client-only><font-awesome-icon icon="fas fa-eye"/></client-only>
+            <client-only><font-awesome-icon icon="fas fa-eye" /></client-only>
             <span class="info-text waline-pageview-count" :data-path="route.path">-</span>
             <span class="info-text after-num">view(s)</span>
           </span>
           <span>
-            <client-only><font-awesome-icon icon="fas fa-comment"/></client-only>
+            <client-only><font-awesome-icon icon="fas fa-comment" /></client-only>
             <span class="info-text waline-comment-count" :data-path="route.path">-</span>
             <span class="info-text after-num">comment(s)</span>
           </span>
           <span>
-            <client-only><font-awesome-icon icon="fas fa-hourglass-start"/></client-only>
+            <client-only><font-awesome-icon icon="fas fa-hourglass-start" /></client-only>
             <span class="info-text">{{ timeTaken || '-' }} min read</span>
           </span>
         </div>
@@ -130,10 +132,10 @@ function resetStatistics() {
   background-color: var(--vp-c-bg-soft);
   border-radius: 8px;
   font-size: small;
-  color:  var(--vp-c-text-2);
+  color: var(--vp-c-text-2);
 }
 
-.info > span:nth-child(n + 2) {
+.info>span:nth-child(n + 2) {
   margin-left: 24px;
 }
 
@@ -151,7 +153,7 @@ function resetStatistics() {
   content: ' ';
 }
 
-.fa-hourglass-start + .info-text {
+.fa-hourglass-start+.info-text {
   margin-left: calc(8px - 0.8px);
 }
 
@@ -160,11 +162,11 @@ function resetStatistics() {
 }
 
 @media (max-width: 960px) {
-  .info > span:nth-child(3) {
+  .info>span:nth-child(3) {
     margin-left: 0;
   }
 
-  .info > span {
+  .info>span {
     display: inline-block;
     width: calc(50% - 12px);
   }

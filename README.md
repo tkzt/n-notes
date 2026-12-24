@@ -4,7 +4,7 @@
 
 N Notes is a blog site based on [VitePress](https://vitepress.vuejs.org/) and hosted by [Vercel](https://vercel.com/).
 
-You can click [here](https://n-notes.tkzt.cn/) to visit.
+You can click [here](https://n-notes.taokang.xyz/) to visit.
 
 ## Article Categories
 

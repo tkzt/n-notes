@@ -34,7 +34,7 @@ export default defineConfig({
             pattern: 'https://github.com/tkzt/n-notes/edit/main/docs/:path'
         },
         footer: {
-            copyright: '<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" class="link-underline">CC BY-NC-SA 4.0 ↗️</a> © 2022-PRESENT <a href="https://tkzt.cn" target="_blank" class="link-underline">Allen Tao ↗️</a>'
+            copyright: '<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" class="link-underline">CC BY-NC-SA 4.0 ↗️</a> © 2022-PRESENT <a href="https://taokang.xyz" target="_blank" class="link-underline">Allen Tao ↗️</a>'
         },
         algolia: {
             appId: 'QCKYLKARBM',
@@ -68,7 +68,7 @@ function getFormattedCategories() {
 }
 
 async function dumpArticles(outDir) {
-    const host = "https://n-notes.tkzt.cn"
+    const host = "https://n-notes.taokang.cn"
     const feed = new Feed({
         title: 'N Notes',
         description: '以有涯隨無涯，殆已！已而為知者，殆而已矣！是的，这是一个博客网站。',
@@ -98,8 +98,8 @@ async function dumpArticles(outDir) {
                 author: [
                     {
                         name: 'Allen Tao',
-                        email: 'allen@tkzt.cn',
-                        link: 'https://tkzt.cn'
+                        email: 'taoqingqiu@gmail.com',
+                        link: 'https://taokang.xyz'
                     }
                 ],
                 date: frontmatter.date

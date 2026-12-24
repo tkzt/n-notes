@@ -43,7 +43,7 @@ import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 const articles = ref([])
 
 async function loadLatest(count=5){
-  articles.value = (await (await fetch('https://n-notes.tkzt.cn/blogs.json', {mode: 'cors', method: 'GET'})).json()).sort((a, b)=>new Date(b.date)-new Date(a.date)).slice(0, count);
+  articles.value = (await (await fetch('https://n-notes.taokang.xyz/blogs.json', {mode: 'cors', method: 'GET'})).json()).sort((a, b)=>new Date(b.date)-new Date(a.date)).slice(0, count);
 }
 
 onMounted(()=>{

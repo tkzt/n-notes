@@ -12,7 +12,7 @@ date: 2022-08-15
 
 ## 分析
 
-第一反应，考察的是[前缀和](https://tkzt.cn/n-notes/notes/basic-skills/sum-of-prefix.html#VPSidebarNav)，但动手后很快发现这更多体现的是幂逐步增加，考察的应该是 `二分` & [`快速幂`](https://tkzt.cn/n-notes/notes/basic-skills/quick-power.html#VPSidebarNav)。
+第一反应，考察的是[前缀和](https://taokang.xyz/n-notes/notes/basic-skills/sum-of-prefix.html#VPSidebarNav)，但动手后很快发现这更多体现的是幂逐步增加，考察的应该是 `二分` & [`快速幂`](https://taokang.xyz/n-notes/notes/basic-skills/quick-power.html#VPSidebarNav)。
 
 ## 代码
 
