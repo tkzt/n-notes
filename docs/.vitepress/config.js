@@ -68,7 +68,7 @@ function getFormattedCategories() {
 }
 
 async function dumpArticles(outDir) {
-    const host = "https://n-notes.taokang.cn"
+    const host = "https://n-notes.taokang.xyz"
     const feed = new Feed({
         title: 'N Notes',
         description: '以有涯隨無涯，殆已！已而為知者，殆而已矣！是的，这是一个博客网站。',
